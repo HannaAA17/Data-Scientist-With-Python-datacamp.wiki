@@ -43,7 +43,7 @@ print(employees[employees['srid'].isin(srid_list)])
 - ignore the index: `pd.concat([inv_jan, inv_feb, inv_mar]), ignore_index=True)`, index in this case: 0 ~ (n-1)
 - setting labels to original tables: `pd.concat([inv_jan, inv_feb, inv_mar]), ignore_index=False, keys=['jan', 'feb', 'mar'])`
 - sort columns : `sort=True`
-- default: `join='outer'`, set `joint='inner'` 
+- default: `join='outer'`, set `join='inner'` 
 
 ## Verifying integrity
 ### Validating merges
