@@ -4,6 +4,48 @@
 - calling : `pd.merge_ordered(df1, df2)`
 - forward fill: fills missing with previous value `fill_method='ffill'`
 
+```python3
+# Use merge_ordered() to merge gdp and sp500 on year and date
+gdp_sp500 = pd.merge_ordered(gdp, sp500, left_on='year', right_on='date', 
+                             how='left')
+
+# Use merge_ordered() to merge gdp and sp500, interpolate missing value
+gdp_sp500 = pd.merge_ordered(
+    gdp, sp500,
+    left_on='year', right_on='date', how='left',
+    fill_method='ffill' # forward_fill
+    )
+
+# Use merge_ordered() to merge gdp and sp500, interpolate missing value
+gdp_sp500 = pd.merge_ordered(gdp, sp500, left_on='year', right_on='date', 
+                             how='left',  fill_method='ffill')
+
+# Subset the gdp and returns columns
+gdp_returns = gdp_sp500[['gdp', 'returns']]
+
+# Print gdp_returns correlation
+print (gdp_returns.corr())
+```
+
+
+```python3
+
+# Use merge_ordered() to merge inflation, unemployment with inner join
+inflation_unemploy = pd.merge_ordered(
+    inflation, unemployment,
+    on='date', how='inner'
+)
+
+# Print inflation_unemploy 
+print(inflation_unemploy)
+
+# Plot a scatter plot of unemployment_rate vs cpi of inflation_unemploy
+inflation_unemploy.plot(kind='scatter', x='unemployment_rate', y='cpi')
+plt.show()
+
+
+
+```
 ### merge_ordered() caution, multiple columns
 - When using `merge_ordered()` to merge on multiple columns, the order is important when you combine it with the forward fill feature. The function sorts the merge on columns in the order provided  
 
