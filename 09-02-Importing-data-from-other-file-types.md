@@ -110,10 +110,10 @@ group = data['strain']
 
 # Check out keys of group
 for key in group.keys():
-    print(key) #'Strain'
+    print(key)
 
 # Set variable equal to time series data: strain
-strain = data['strain']['Strain'].value  # numpy.ndarray
+strain = np.array(data['strain']['Strain'])
 
 # Set number of time points to sample: num_samples
 num_samples = 10000
@@ -126,6 +126,7 @@ plt.plot(time, strain[:num_samples])
 plt.xlabel('GPS Time (s)')
 plt.ylabel('strain')
 plt.show()
+
 ```
 
 ## Importing MATLAB files
